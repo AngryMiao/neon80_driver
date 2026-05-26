@@ -1,0 +1,2656 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.grabbable {
+  cursor: move;
+  /* fallback if grab cursor is unsupported */
+  cursor: grab;
+  cursor: -moz-grab;
+  cursor: -webkit-grab;
+}
+
+/* (Optional) Apply a "closed-hand" cursor during drag operation. */
+.grabbable:active {
+  cursor: grabbing;
+  cursor: -moz-grabbing;
+  cursor: -webkit-grabbing;
+}
+
+:root {
+  font-size: 14px;
+  --background: #080513;
+  --foreground: white;
+  --primary: #8443ff;
+  --text-color: #5ef6ff;
+  --border-primary: 1px solid var(--primary);
+  --bored-color: rgba(132, 67, 255, 0.5);
+  --primary-light: #a46bff;
+  --background-settings: #1b1822;
+  /* Layout and typography variables */
+  --var-content-font-size: 22px;
+  --var-content-font-weight: 600;
+  --var-content-align-items: center;
+}
+
+[data-theme="dark"] {
+  --background: var(--background);
+  --foreground: var(--foreground);
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 0;
+  background: var(--primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+
+@font-face {
+  font-family: "Rajdhani";
+  src: url("../public/fonts/Rajdhani-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Rajdhani";
+  src: url("../public/fonts/Rajdhani-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Rajdhani";
+  src: url("../public/fonts/Rajdhani-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Rajdhani";
+  src: url("../public/fonts/Rajdhani-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Rajdhani";
+  src: url("../public/fonts/Rajdhani-Bold.ttf") format("truetype");
+  font-weight: 700;
+  /* 对应 Bold 字体 */
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Nasalization";
+  src: url("../public/fonts/NasalizationRg.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.grabbing * {
+  cursor: grabbing !important;
+}
+
+.header {
+  width: 1284px;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 0 auto;
+  padding-top: 20px;
+  margin-bottom: 30px;
+  background-color: transparent;
+}
+
+.header .line {
+  width: 100%;
+}
+
+.header .title {
+  color: var(--primary);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.header .subTitle {
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.header .subTitle:hover {
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+.center {
+  width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  background-color: transparent;
+  position: relative;
+  overflow: visible;
+}
+
+.center .color-select[aria-disabled="true"] * {
+  cursor: not-allowed !important;
+}
+
+.center .keyboard-layers {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 1013px;
+  height: 22px;
+  margin-bottom: -22px;
+  z-index: 1;
+  position: relative;
+  gap: 0;
+}
+
+/* Keyboard layers */
+.keyboard-layers {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 1013px;
+  height: 22px;
+  margin-bottom: -22px;
+  z-index: 1;
+  position: relative;
+
+  .keyboard-layer {
+    border: var(--border-primary);
+    border-right: 0;
+    border-top: 0;
+    padding: 0px 10px;
+    color: var(--primary);
+    cursor: pointer;
+
+    &[aria-selected="true"] {
+      background-color: var(--primary);
+      color: #000;
+    }
+
+    &:hover {
+      background-color: var(--primary-light);
+      color: #000;
+    }
+
+    &:last-child {
+      position: relative;
+      border-right: var(--border-primary);
+
+      &::after {
+        content: "";
+        width: 12px;
+        height: 8px;
+        background-color: var(--background);
+        border-bottom: var(--border-primary);
+        transform: rotate(135deg);
+        position: absolute;
+        right: -5px;
+        bottom: -3px;
+      }
+    }
+  }
+}
+
+.center .keyboard-panal {
+  border: 1px solid var(--bored-color);
+  z-index: 0;
+  position: relative;
+}
+
+/* Footer settings panel */
+.footer {
+  background-color: transparent !important;
+  border: 0.3px solid var(--bored-color) !important;
+  display: flex !important;
+  width: 1320px !important;
+  margin: 0 auto !important;
+  gap: 0 !important;
+}
+
+/* Footer 内部布局 - 菜单区域 */
+.footer > div:first-child {
+  flex-shrink: 0;
+  width: 140px;
+  margin-right: 0;
+  padding-right: 0;
+  position: relative;
+}
+
+/* 菜单区域右侧分隔线 */
+.footer > div:first-child::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 260px;
+  background-color: var(--bored-color);
+  border-radius: 100px;
+}
+
+/* Footer 内部布局 - 内容区域 */
+.footer > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  padding-left: 20px;
+}
+
+/* Footer 内容区域文字样式优化 */
+.footer .title {
+  color: var(--text-color) !important;
+  font-family: "Rajdhani", sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  display: flex;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.footer .title .chakra-switch {
+  margin-left: 20px;
+}
+
+/* Footer 内容区域普通文字 */
+.footer p:not([class*="text-"]),
+.footer div:not([class*="text-"]):not(.simple-key):not(.bound-key):not(.test-key):not(.change-key-old):not(.change-key-new) {
+  font-size: 14px !important;
+}
+
+/* Footer 内容区域标签文字 */
+.footer label:not([class*="text-"]) {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+
+.footer .old-title {
+  color: var(--primary);
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.footer .old-title .chakra-switch {
+  margin-left: 20px;
+}
+
+.footer .dks-setting .dks-key {
+  width: 39px;
+  height: 39px;
+  flex: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+  border-radius: 9px;
+}
+
+.footer .dks-setting .dks-key[aria-selected="true"] {
+  border: 2px solid var(--primary);
+}
+
+.footer .dks-setting .dks-circle {
+  width: 26px;
+  height: 26px;
+  line-height: 26px;
+  text-align: center;
+  margin-left: 18px;
+  border-radius: 34px;
+  color: transparent;
+  background-color: #6c6c6c;
+  position: relative;
+  cursor: pointer;
+}
+
+.footer .dks-setting .dks-circle[aria-selected="true"] {
+  background-color: var(--primary);
+}
+
+.footer .dks-setting .dks-square {
+  width: 26px;
+  height: 26px;
+  background-color: #6c6c6c;
+  position: absolute;
+  left: 34px;
+  top: 0;
+}
+
+.footer .dks-setting .dks-square::before,
+.footer .dks-setting .dks-square::after {
+  content: " ";
+  width: 10px;
+  height: 4px;
+  display: block;
+  background-color: #6c6c6c;
+  position: absolute;
+  left: -9px;
+  top: 11px;
+}
+
+.footer .dks-setting .dks-square::after {
+  left: auto;
+  right: -9px;
+}
+
+.footer .dks-setting .dks-square[aria-selected="true"] {
+  background-color: var(--primary);
+}
+
+.footer .dks-setting .dks-square[aria-selected="true"]::before,
+.footer .dks-setting .dks-square[aria-selected="true"]::after {
+  background-color: var(--primary);
+}
+
+.footer .chakra-radio-group .chakra-radio .chakra-radio__control {
+  border: 1px solid #3c3c3c;
+}
+
+.footer .chakra-radio-group .chakra-radio .chakra-radio__control[aria-checked="true"],
+.footer .chakra-radio-group .chakra-radio .chakra-radio__control[data-checked] {
+  background: transparent;
+}
+
+.footer .chakra-radio-group .chakra-radio .chakra-radio__control[aria-checked="true"]::before,
+.footer .chakra-radio-group .chakra-radio .chakra-radio__control[data-checked]::before {
+  width: 70%;
+  height: 70%;
+  background: var(--text-color);
+}
+
+.footer .chakra-radio-group .chakra-radio .chakra-radio__label[aria-checked="true"],
+.footer .chakra-radio-group .chakra-radio .chakra-radio__label[data-checked] {
+  color: var(--text-color);
+}
+
+.footer .material-picker {
+  width: auto !important;
+  height: auto !important;
+  display: flex;
+  padding: 0 !important;
+  border-radius: 0;
+  background-color: var(--background-settings) !important;
+  border-bottom: 2px solid var(--background-settings);
+}
+
+.footer .material-picker .flexbox-fix {
+  padding: 0 !important;
+  margin: 0 0 0 10px !important;
+}
+
+.footer .material-picker .flexbox-fix > div {
+  padding: 0 !important;
+}
+
+.footer .material-picker .flexbox-fix > div:nth-child(1) input,
+.footer .material-picker .flexbox-fix > div:nth-child(2) input {
+  border-right: 0 !important;
+}
+
+.footer .material-picker .flexbox-fix > div input {
+  width: 30px !important;
+}
+
+.footer .material-picker input {
+  width: 70px !important;
+  background-color: #454545;
+  border: 0.5px solid var(--text-color) !important;
+  font-size: 12px !important;
+  color: #fafafa !important;
+  text-align: center;
+  margin-top: 20px !important;
+}
+
+.footer .material-picker label {
+  color: #fafafa !important;
+}
+
+.footer .chrome-picker {
+  width: 160px !important;
+  margin-right: 20px;
+}
+
+.footer .chrome-picker > div:first-child {
+  padding-bottom: 100% !important;
+  border-radius: 0 !important;
+}
+
+.footer .chrome-picker > div:last-child {
+  padding: 17px 0 0 0 !important;
+  background-color: var(--background);
+}
+
+.footer .chrome-picker .flexbox-fix > div:first-child {
+  display: none;
+}
+
+.footer .chrome-picker .flexbox-fix:last-child {
+  display: none !important;
+}
+
+.footer .chrome-picker .hue-horizontal {
+  height: 12px !important;
+  border-radius: 12px;
+}
+
+.footer .chrome-picker .hue-horizontal > div > div {
+  transform: translate(-6px, 0) !important;
+  background-color: var(--primary) !important;
+  border: 2px solid #ffffff;
+}
+
+.footer .travel-switch-container .chakra-select__wrapper {
+  width: 120px;
+  border-color: var(--primary);
+  color: var(--text-color);
+}
+
+.footer .travel-switch-container .chakra-select__wrapper .chakra-select {
+  height: 26px;
+}
+
+.footer .travel-switch-container .chakra-select__wrapper option {
+  background-color: var(--background);
+}
+
+.footer-settings {
+  width: 1300px;
+  display: flex;
+  align-items: center;
+  margin: 20px auto;
+  color: var(--primary);
+  background-color: var(--background);
+}
+
+.footer-settings .chakra-select__wrapper {
+  width: 120px;
+  margin-left: 20px;
+  border-color: var(--primary);
+  color: var(--text-color);
+}
+
+.footer-settings .chakra-select__wrapper .chakra-select {
+  height: 26px;
+}
+
+.footer-settings .chakra-select__wrapper option {
+  background-color: var(--background);
+}
+
+.footer-settings .chakra-button {
+  margin: 0 0 0 20px;
+}
+
+/** 全局组件污染 新键盘样式需要重置 **/
+.chakra-button {
+  min-width: 96px;
+  height: 25px;
+  line-height: 24px;
+  flex: none;
+  color: var(--primary);
+  border: var(--border-primary);
+  font-size: 14px;
+  margin-bottom: 20px;
+  text-align: center;
+  margin-right: 5px;
+  margin-top: 8px;
+  padding: 0 10px;
+  border-radius: 0;
+  font-weight: normal;
+  cursor: pointer;
+  position: relative;
+
+  &[aria-selected="true"] {
+    background-color: var(--primary);
+    color: var(--background);
+  }
+
+  &:hover {
+    background-color: var(--primary-light);
+    color: #000;
+  }
+}
+
+.chakra-switch {
+  .chakra-switch__track {
+    background-color: #454545;
+
+    .chakra-switch__thumb {
+      background-color: var(--primary);
+    }
+
+    &[aria-checked="true"],
+    &[data-checked] {
+      background-color: var(--primary);
+
+      .chakra-switch__thumb {
+        background-color: var(--text-color);
+      }
+    }
+  }
+}
+
+.chakra-stack {
+  background-color: transparent;
+
+  .default-slider {
+    box-shadow: none;
+    background-color: transparent;
+    border: none;
+
+    .chakra-slider__track {
+      width: 4px;
+      border-radius: 0;
+      background-color: #25134a;
+    }
+
+    .chakra-slider__thumb {
+      width: 12px;
+      height: 12px;
+      border: 0;
+    }
+
+    .chakra-slider[aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+  }
+}
+
+.chakra-slider {
+  .chakra-slider__track {
+    width: 4px;
+    border-radius: 0;
+    background-color: #140d37;
+  }
+
+  .chakra-slider__filled-track {
+    background-color: var(--primary);
+  }
+
+  .chakra-slider__thumb {
+    width: 12px;
+    height: 12px;
+    border: 0;
+    background-color: var(--primary);
+  }
+}
+
+.start_section {
+  @apply h-screen w-screen;
+  padding-top: 20px;
+}
+
+.kb-list {
+  width: 430px;
+  height: 100vh;
+  position: fixed;
+  right: calc(50% + 100px);
+  top: 0px;
+  background: url("/kb_list_bg.png") center/100% 100%;
+  padding-top: 220px;
+}
+
+.kb-warper {
+  width: 400px;
+  margin: 20px 15px;
+  padding: 12px 25px;
+  font-weight: 600;
+  font-size: 28px;
+  border: 1px solid transparent;
+  position: relative;
+  cursor: pointer;
+
+  &.add {
+    border-color: #ffffff;
+
+    path {
+      fill: #ffffff;
+    }
+
+    &:after {
+      content: "";
+      width: 12px;
+      height: 8px;
+      background-color: #20103d;
+      border-bottom: 1px solid #ffffff;
+      transform: rotate(135deg);
+      position: absolute;
+      right: -5px;
+      bottom: -3px;
+    }
+  }
+
+  &:hover {
+    border-color: var(--text-color);
+    color: var(--text-color);
+
+    path {
+      fill: var(--text-color);
+    }
+
+    &:after {
+      content: "";
+      width: 12px;
+      height: 8px;
+      background-color: #20103d;
+      border-bottom: 1px solid var(--text-color);
+      transform: rotate(135deg);
+      position: absolute;
+      right: -5px;
+      bottom: -3px;
+    }
+  }
+}
+
+aside {
+  .menu {
+    @apply w-[8rem] mt-8;
+
+    li {
+      @apply px-3 py-2 text-gray-100;
+
+      &:not(:last-child) {
+        @apply mb-1.5;
+      }
+
+      &.selected,
+      &:hover {
+        @apply bg-gray-900 rounded shadow-sm text-white cursor-pointer;
+      }
+    }
+  }
+
+  .btn {
+    @apply bg-gray-600 text-white hover:bg-gray-800;
+  }
+}
+
+main {
+  .btn {
+    @apply bg-gray-500 text-white hover:bg-gray-600;
+  }
+
+  .footer-menu {
+    @apply px-4 bg-white;
+
+    button {
+      @apply text-gray-400 bg-white font-normal w-72 hover:bg-gray-200 hover:text-gray-600 relative py-6 rounded-none mr-1;
+
+      &.selected-tab {
+        @apply text-gray-600;
+      }
+
+      &::after {
+        content: "";
+        @apply border-r border-gray-200 absolute -right-1 h-1/2;
+      }
+
+      &.selected {
+        @apply text-gray-600;
+      }
+    }
+  }
+}
+
+/* 按键图标样式 */
+.keyboard-wrap .keycontent > div > img,
+.custom-profiles .profile-name .edit-btn,
+.custom-profiles .profile-name .download-btn,
+.profile-list img,
+.customcode-menu .customcode-key img,
+.change-key-old img,
+.change-key-new img {
+  filter: brightness(0) saturate(100%) invert(78%) sepia(65%) saturate(3551%) hue-rotate(153deg) brightness(101%) contrast(101%);
+}
+
+/* 按键图标悬停效果 */
+.key-wrapper:hover .keycontent > div > img {
+  filter: brightness(0) saturate(100%) invert(85%) sepia(45%) saturate(1245%) hue-rotate(153deg) brightness(102%) contrast(96%);
+}
+
+.keyboard-wrap {
+  @apply flex gap-0;
+}
+
+.keyboard {
+  position: relative;
+  --var-kb-height: auto;
+  --var-kb-width: auto;
+  @apply justify-center min-h-[360px];
+
+  .keyboard-bg-outer-wrapper {
+    width: calc(var(--var-kb-width));
+    height: calc(var(--var-kb-height));
+    padding: 36px 10px;
+  }
+
+  .keyboard-bg-inner-wrapper {
+    width: calc(var(--var-kb-width));
+    height: calc(var(--var-kb-height));
+  }
+
+  .keycols {
+    margin-bottom: 1vw;
+  }
+
+  .keycols:not(:first-child) {
+    margin-bottom: 0;
+  }
+
+  &::before {
+    content: none;
+    width: 100%;
+    height: 115%;
+    /* background-image: url("/kb_bg.webp"); */
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: absolute;
+    top: -1.8rem;
+    left: 0.1rem;
+  }
+}
+
+.rgb-light-select {
+  li {
+    @apply w-20 h-20 p-1.5 text-center text-sm rounded shadow-sm cursor-pointer bg-gradient-to-b from-[#263749] to-[#111B29] text-white;
+  }
+
+  .selected {
+    @apply border-white border;
+  }
+}
+
+.selected-layer {
+  @apply px-4 py-2 border-l-4 border-orange-300 bg-white inline-block w-36;
+}
+
+.add-layer {
+  @apply px-5 py-2 flex items-center w-32 cursor-pointer hover:text-gray-600 mt-2;
+
+  svg {
+    height: 1rem;
+    margin-right: 0.5rem;
+  }
+}
+
+.kb-case {
+  position: absolute;
+  top: -0.5vw;
+  left: -1vw;
+  height: 23vw;
+  width: 62vw;
+  background-image: url("/case.webp");
+  background-size: contain;
+  background-repeat: no-repeat;
+  z-index: 10;
+}
+
+.kb-keys {
+  position: absolute;
+  top: -0.5vw;
+  left: -1vw;
+  height: 23vw;
+  width: 62vw;
+  background-image: url("/keys.webp");
+  background-size: contain;
+  background-repeat: no-repeat;
+  z-index: 11;
+}
+
+.kb-bg {
+  background-color: transparent;
+  animation: bgColor 5s infinite linear;
+}
+
+@keyframes bgColor {
+  10% {
+    background-color: #a43535;
+  }
+
+  20% {
+    background-color: #ff7b00;
+  }
+
+  30% {
+    background-color: #ffff51;
+  }
+
+  40% {
+    background-color: #a7ff4e;
+  }
+
+  50% {
+    background-color: #7addfe;
+  }
+
+  60% {
+    background-color: #6b6bfd;
+  }
+
+  70% {
+    background-color: #ca61ff;
+  }
+
+  80% {
+    background-color: #ff54af;
+  }
+
+  90% {
+    background-color: #f3bbff;
+  }
+}
+
+.new-btn {
+  @apply bg-gradient-to-b from-[#0070CF] to-[#0056C1] text-white hover:bg-[#338FED];
+}
+
+.primary-btn {
+  @apply bg-gradient-to-b from-[#0071CF] to-[#0056C0] text-white hover:bg-[#338FED];
+}
+
+.default-btn {
+  @apply bg-[#394E60] hover:bg-[#3D4753] text-white;
+}
+
+.menu-item {
+  @apply bg-[#0F1620] text-[#A1A7AD] py-3 px-4 mb-2 rounded flex items-center gap-3 relative hover:bg-[#212D3A] hover:cursor-pointer w-[12rem];
+}
+
+.menu-item {
+  @apply aria-selected:bg-[#18212D];
+
+  &[aria-selected="true"]::before {
+    content: "";
+    @apply absolute h-full top-0 left-0 w-2 rounded bg-gradient-to-b from-[#01FAA5] to-[#0073FE];
+  }
+}
+
+.menu {
+  width: 130px;
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+}
+
+/* 菜单列表 - 覆盖 space-y-3 */
+.menu .chakra-tabs__tablist.space-y-3 {
+  display: flex;
+  flex-direction: column;
+  gap: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+/* 移除 space-y-3 的间距 */
+.menu .chakra-tabs__tablist.space-y-3 > * + * {
+  margin-top: 0 !important;
+}
+
+/* 菜单项 */
+.menu .chakra-tabs__tab {
+  width: 100%;
+  max-width: calc(100% - 8px);
+  height: auto;
+  min-height: 45px;
+  padding: 8px 4px 8px 12px !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--primary) !important;
+  font-size: 15px !important;
+  font-family: "Microsoft YaHei", "微软雅黑", sans-serif !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0 !important;
+  text-align: left !important;
+  position: relative;
+  transition: color 0.2s ease !important;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  border-left: 3px solid transparent !important;
+
+  box-sizing: border-box;
+}
+
+/* 菜单项悬停效果 */
+.menu .chakra-tabs__tab:hover {
+  color: var(--text-color) !important;
+  background: transparent !important;
+}
+
+/* 激活的菜单项 */
+.menu .chakra-tabs__tab[aria-selected="true"] {
+  color: var(--primary-light) !important;
+  font-weight: 700 !important;
+  background: transparent !important;
+}
+
+/* 激活菜单项左侧橙色竖条 - 基于设计稿 2120:888 */
+.menu .chakra-tabs__tab[aria-selected="true"]::before {
+  content: "";
+  width: 3px;
+  height: 17px;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 100px;
+  background-color: var(--primary-light);
+}
+
+/* 移除默认的Tab指示器 */
+.menu .chakra-tabs__tab-indicator {
+  display: none !important;
+}
+
+/* 菜单项右侧的更新提示点 */
+.menu .chakra-tabs__tab .chakra-icon {
+  position: absolute;
+  right: -7px;
+  top: -3px;
+  width: 12px;
+  height: 12px;
+  color: red;
+}
+
+.card-title {
+  @apply bg-blue-600/20 pl-6 relative text-white hover:cursor-pointer;
+
+  &[aria-selected="true"] {
+    @apply bg-blue-600/40 before:absolute before:top-[15%] before:left-0 before:h-[70%] before:bg-[#0071CF] before:w-1;
+  }
+}
+
+.sketch-picker {
+  @apply !bg-[#172A3A];
+
+  label {
+    @apply !text-white;
+  }
+}
+
+.key-color {
+  height: 100%;
+  width: 100%;
+  @apply absolute top-0 left-0;
+}
+
+.macro-list li[data-select="true"] {
+  @apply border border-gray-200;
+}
+
+.action-table tr[data-select="true"] {
+  @apply bg-gray-600;
+}
+
+.keycap:hover {
+  @apply cursor-pointer;
+}
+
+.keycap:hover .advanced-key {
+  display: flex;
+}
+
+.advanced-key[aria-selected="true"] {
+  display: flex;
+}
+
+.keycap:hover .key-color {
+  background-color: var(--hover-bgcolor);
+  border-color: #1e3c72;
+}
+
+.card {
+  @apply py-6 bg-[#0A1118] rounded;
+}
+
+.keyBox {
+  @apply bg-gray-300/50 rounded-lg flex justify-center items-center;
+}
+
+.rgb-light-select li[aria-selected="true"] {
+  @apply border-white border;
+}
+
+.keyboard-bg-inner-wrapper {
+  --var-key-scale: 1;
+  --var-key-width: 1rem;
+  --var-key-height: 1rem;
+  --var-key-left: 1;
+  --var-key-top: 1;
+  --var-key-translateZ: 0;
+}
+
+.keycap-bg {
+  padding: 2px 6px 10px;
+  border-radius: 8px;
+  backdrop-filter: blur(10px);
+  box-shadow: 1px 1px 3px #292a2b, inset 2px 2px 2px #e7edfa70;
+  @apply bg-gray-400/40 border border-gray-100/40 relative;
+}
+
+.keycap:hover .keycap-bg {
+  @apply bg-gray-200/60;
+}
+
+.key-content {
+  font-size: var(--var-content-font-size);
+  font-weight: var(--var-content-font-weight);
+  align-items: var(--var-content-align-items);
+  padding-top: 0;
+  padding-left: 3px;
+  border-radius: 4px;
+  @apply text-white w-full whitespace-pre-wrap;
+}
+
+.dks-icon {
+  @apply relative;
+}
+
+.dks-icon::before {
+  content: "";
+  @apply absolute h-[13rem] w-1 bg-gray-400 -bottom-[14rem] left-[46%] translate-x-1/2 -z-10;
+}
+
+.box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background: #ccc;
+  border: 1px solid black;
+  text-align: center;
+  padding: 10px;
+  box-sizing: border-box;
+  margin-bottom: 10px;
+  overflow: hidden;
+  position: relative;
+  margin: 20px;
+}
+
+.w-color-editable-input {
+  input {
+    @apply text-base text-[#333] font-medium rounded;
+  }
+
+  span {
+    @apply !text-base !text-white mr-2;
+  }
+}
+
+.w-color-editable-input-rgba {
+  input {
+    @apply !w-10 text-center !text-white;
+  }
+}
+
+.macro-item {
+  .btn-edit {
+    display: none;
+  }
+}
+
+.macro-item[data-select="true"] {
+  .btn-edit {
+    display: block;
+  }
+}
+
+.arrow {
+  @apply px-6 bg-gray-200 border border-gray-300 text-gray-800 rounded shadow hover:cursor-pointer;
+
+  &[aria-disabled="true"] {
+    @apply bg-gray-500 border-gray-400 hover:cursor-not-allowed;
+  }
+
+  &[aria-selected="true"] {
+    @apply bg-blue-600 border-blue-700 text-gray-100;
+  }
+}
+
+.color-panle[aria-hidden="true"] {
+  @apply hidden;
+}
+
+.wave-area {
+  @apply relative overflow-hidden h-[100px];
+
+  .wave {
+    background: url("/images/wave.svg") repeat-x;
+    animation: wave 35s cubic-bezier(0.36, 0.45, 0.63, 0.53) infinite;
+    transform: translate3d(0, 0, 0);
+    @apply absolute w-[6400px] h-[100px] z-10;
+
+    &:nth-of-type(2) {
+      top: 20px;
+      animation: wave 20s cubic-bezier(0.36, 0.45, 0.63, 0.53) -0.125s infinite;
+      opacity: 1;
+      z-index: 1;
+    }
+  }
+}
+
+@keyframes wave {
+  0% {
+    margin-left: 0;
+  }
+
+  100% {
+    margin-left: -1600px;
+  }
+}
+
+@keyframes swell {
+
+  0%,
+  100% {
+    transform: translate3d(0, -45px, 0);
+  }
+
+  50% {
+    transform: translate3d(0, 5px, 0);
+  }
+}
+
+.glass_bg {
+  backdrop-filter: blur(12px);
+}
+
+.glass_bg_1 {
+  backdrop-filter: blur(10px);
+  @apply glass-shadow;
+  @apply border border-gray-300/50 bg-gray-700/95 rounded-full;
+}
+
+.glass_btn {
+  /* backdrop-filter: blur(10px); */
+  box-shadow: 4px 4px 6px #292a2b;
+  @apply border border-stone-50/30 bg-gray-200/40 rounded-full;
+
+  &:hover {
+    box-shadow: 2px 2px 4px #292a2b;
+    @apply -translate-y-0.5;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: #ffffff;
+  font-family: "Rajdhani";
+  @apply h-screen bg-fixed bg-cover bg-center select-none;
+}
+
+.main {}
+
+.key-setting,
+.pro-key-setting,
+.super-key-setting,
+.super-key-dks-setting {
+  /* backdrop-filter: blur(10px); */
+  @apply px-8 w-[1160px] mx-auto h-[340px] overflow-y-auto;
+
+  .title {
+    font-family: "Rajdhani", sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    color: var(--text-color) !important;
+  }
+
+  /* 文字样式优化 */
+  p:not([class*="text-"]) {
+    font-size: 15px !important;
+  }
+
+  label:not([class*="text-"]) {
+    font-size: 15px !important;
+    font-weight: 500 !important;
+  }
+
+  .text-sm:not([class*="text-[#"]) {
+    font-size: 15px !important;
+  }
+
+  .setting-buttons {
+    display: flex;
+    align-items: flex-start;
+
+    .button-space {
+      width: 10%;
+      flex: auto;
+    }
+
+    .chakra-button,
+    .chakra-tabs__tab {
+      min-width: 96px;
+      height: 25px;
+      line-height: 24px;
+      flex: none;
+      color: var(--primary);
+      border: var(--border-primary);
+      font-size: 14px;
+      margin-bottom: 20px;
+      text-align: center;
+      margin-right: 5px;
+      margin-top: 8px;
+      padding: 0 10px;
+      border-radius: 0;
+      font-weight: normal;
+      cursor: pointer;
+      position: relative;
+      background: transparent;
+      box-shadow: none;
+
+      &[aria-selected="true"] {
+        background-color: var(--primary);
+        color: var(--background);
+      }
+
+      &:hover {
+        background-color: var(--primary-light);
+        color: #000;
+      }
+
+      &.tab {
+        border-top: 0;
+        border-left: 0;
+        margin-top: 0;
+        margin-right: 0;
+
+        &:first-child {
+          border-left: var(--border-primary);
+        }
+
+        &:nth-child(2):after {
+          content: "";
+          width: 12px;
+          height: 8px;
+          background-color: var(--background);
+          border-bottom: var(--border-primary);
+          transform: rotate(135deg);
+          position: absolute;
+          right: -5px;
+          bottom: -3px;
+        }
+      }
+    }
+  }
+
+  .speed-setting {
+    width: 280px;
+    align-self: flex-start;
+    border-radius: 6px;
+    background: rgba(132, 67, 255, 0.15) !important;
+    border: 1px solid var(--bored-color) !important;
+    backdrop-filter: blur(4px);
+    padding: 16px !important;
+    margin-left: 75px;
+  }
+
+  .speed-setting div {
+    color: var(--text-color) !important;
+    font-family: "Rajdhani", sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.6 !important;
+  }
+
+  .speed-setting .chakra-slider__track {
+    background-color: rgba(132, 67, 255, 0.3) !important;
+    height: 6px !important;
+  }
+
+  .speed-setting .chakra-slider__thumb {
+    background-color: var(--text-color) !important;
+    border: 2px solid var(--bored-color) !important;
+    width: 16px !important;
+    height: 16px !important;
+  }
+}
+
+/* 按键设置内部按钮样式优化 (排除 tab 按钮) */
+.pro-key-setting .chakra-button:not(.tab),
+.key-setting .chakra-button:not(.tab),
+.super-key-setting .chakra-button:not(.tab),
+.super-key-dks-setting .chakra-button:not(.tab) {
+  border-color: var(--bored-color) !important;
+  color: var(--primary) !important;
+}
+
+.pro-key-setting .chakra-button:not(.tab):hover,
+.key-setting .chakra-button:not(.tab):hover,
+.super-key-setting .chakra-button:not(.tab):hover,
+.super-key-dks-setting .chakra-button:not(.tab):hover {
+  background-color: transparent !important;
+  color: var(--text-color) !important;
+  border-color: var(--text-color) !important;
+}
+
+.pro-key-setting .chakra-button:not(.tab)[aria-selected="true"],
+.key-setting .chakra-button:not(.tab)[aria-selected="true"],
+.super-key-setting .chakra-button:not(.tab)[aria-selected="true"],
+.super-key-dks-setting .chakra-button:not(.tab)[aria-selected="true"] {
+  background-color: transparent !important;
+  border-color: var(--primary-light) !important;
+  color: var(--primary-light) !important;
+}
+
+/* tab 按钮样式 */
+.pro-key-setting .setting-buttons .tab,
+.key-setting .setting-buttons .tab,
+.super-key-setting .setting-buttons .tab,
+.super-key-dks-setting .setting-buttons .tab {
+  border-color: var(--bored-color) !important;
+  color: var(--primary) !important;
+}
+
+.pro-key-setting .setting-buttons .tab:hover,
+.key-setting .setting-buttons .tab:hover,
+.super-key-setting .setting-buttons .tab:hover,
+.super-key-dks-setting .setting-buttons .tab:hover {
+  background-color: var(--primary-light) !important;
+  color: #000 !important;
+}
+
+.pro-key-setting .setting-buttons .tab[aria-selected="true"],
+.key-setting .setting-buttons .tab[aria-selected="true"],
+.super-key-setting .setting-buttons .tab[aria-selected="true"],
+.super-key-dks-setting .setting-buttons .tab[aria-selected="true"] {
+  background-color: var(--primary) !important;
+  color: var(--background) !important;
+}
+
+/* 按键行程设置 - 轴体选择边框 */
+.switch-border {
+  border-color: var(--bored-color) !important;
+  color: var(--primary) !important;
+  background-color: transparent !important;
+}
+
+.switch-border:hover {
+  border-color: var(--primary-light) !important;
+  color: var(--primary) !important;
+  background-color: transparent !important;
+}
+
+.switch-border[aria-selected="true"] {
+  border-color: var(--primary-light) !important;
+  color: var(--primary-light) !important;
+  background-color: transparent !important;
+}
+
+/* 按键行程设置 - 普通文字颜色 */
+.pro-key-setting,
+.key-setting {
+  color: var(--primary) !important;
+}
+
+/* 按键行程设置和灯效设置 - 文字样式优化 */
+.pro-key-setting label:not([class*="text-"]),
+.key-setting label:not([class*="text-"]) {
+  font-size: 15px !important;
+  font-weight: 500 !important;
+}
+
+.pro-key-setting .text-sm:not([class*="text-[#"]),
+.key-setting .text-sm:not([class*="text-[#"]) {
+  font-size: 15px !important;
+}
+
+/* ChangeKey 组件字体大小 - 由组件动态控制 */
+.change-key-old,
+.change-key-new {
+  font-weight: 500 !important;
+}
+
+/* 确保 ChangeKey 组件不受 footer 规则影响 - 不设置 font-size，让内联样式生效 */
+
+/* 灯效设置 Radio 文字样式 */
+.pro-key-setting .chakra-radio__label {
+  font-size: 15px !important;
+  font-weight: 500 !important;
+}
+
+/* 速度设置区域标题优化 */
+.speed-setting > div:not([class*="text-"]) {
+  font-size: 15px !important;
+  font-weight: 500 !important;
+}
+
+/* 按键行程设置 - 死区提示文字样式优化 */
+.pro-key-setting .text-\[\\#e53e3e\] {
+  white-space: normal !important;
+  word-wrap: break-word !important;
+  line-height: 1.6 !important;
+  font-size: 14px !important;
+  text-align: left !important;
+  padding: 0 10px !important;
+  max-width: 100% !important;
+}
+
+.switch-badge-jade,
+.switch-badge-pro {
+  background-color: var(--primary) !important;
+  color: #000 !important;
+}
+
+/* 自定义键 Tab 样式 */
+.customcode-menu .setting-buttons .chakra-tabs__tab {
+  background-color: transparent !important;
+  border-top: 0 !important;
+  border-left: 0 !important;
+  border-right: 1px solid var(--bored-color) !important;
+  border-bottom: 1px solid var(--bored-color) !important;
+  color: var(--primary) !important;
+  box-shadow: none !important;
+}
+
+.customcode-menu .setting-buttons .chakra-tabs__tab:first-child {
+  border-left: 1px solid var(--bored-color) !important;
+}
+
+.customcode-menu .setting-buttons .chakra-tabs__tab:hover {
+  background-color: var(--primary-light) !important;
+  color: #000 !important;
+}
+
+.customcode-menu .setting-buttons .chakra-tabs__tab[aria-selected="true"] {
+  background-color: var(--primary) !important;
+  color: var(--background) !important;
+}
+
+/* 自定义键按键样式 */
+.customcode-key {
+  border-radius: 0.375rem;
+  border: 1px solid;
+  border-color: var(--bored-color) !important;
+  color: var(--text-color) !important;
+  font-family: "Rajdhani", sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  line-height: normal !important;
+  text-align: center !important;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  width: 4rem;
+  min-width: 4rem;
+  height: 4rem;
+  overflow: hidden;
+}
+
+.customcode-key:hover {
+  background-color: rgba(126, 123, 122, 0.9) !important;
+  border-color: var(--primary-light) !important;
+}
+
+/* 高级键设置 - 整体文字颜色 */
+.super-key-setting {
+  color: var(--primary) !important;
+}
+
+/* 高级键设置 - 列表项样式 */
+.super-key-setting .item-container {
+  border: 1px solid transparent !important;
+  color: var(--primary) !important;
+  font-family: "Microsoft YaHei", "微软雅黑", sans-serif !important;
+  font-size: 14px !important;
+  padding: 8px 12px !important;
+}
+
+.super-key-setting .item-container img {
+  width: 44px !important;
+  min-width: 44px !important;
+  height: auto !important;
+}
+
+.super-key-setting .item-container > div > div:first-child {
+  font-family: "Rajdhani", sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  color: var(--text-color) !important;
+  line-height: 1.3 !important;
+}
+
+.super-key-setting .item-container > div > div:last-child {
+  font-size: 13px !important;
+}
+
+.super-key-setting .item-container:hover {
+  background-color: transparent !important;
+  border-color: var(--primary-light) !important;
+}
+
+.super-key-setting .setting-buttons .chakra-tabs__tab.tab,
+.key-setting .setting-buttons .chakra-tabs__tab.tab {
+  &:nth-child(2):after {
+    display: none;
+  }
+
+  &:last-child:after {
+    content: "";
+    width: 12px;
+    height: 8px;
+    background-color: var(--background);
+    border-bottom: var(--border-primary);
+    transform: rotate(135deg);
+    position: absolute;
+    right: -5px;
+    bottom: -3px;
+  }
+}
+
+.default-card {
+  @apply px-8;
+  color: var(--text-color) !important;
+  border: var(--border-primary);
+  color: var(--text-color);
+  background: #333333;
+}
+
+.kb-tabs {
+  >div {
+    @apply hover:cursor-pointer hover:text-[var(--text-color)];
+
+    &[aria-selected="true"] {
+      @apply text-[var(--text-color)];
+    }
+  }
+}
+
+.light-mode {
+  @apply hover:cursor-pointer select-none border border-transparent px-3 py-0.5 rounded-sm;
+
+  &[aria-selected="true"] {
+    @apply border-gray-300 text-gray-100;
+  }
+}
+
+.w-color-editable-input {
+  input {
+    @apply !text-sm !shadow-none !outline-none rounded-none mx-auto;
+
+    &:focus-visible {
+      @apply outline-transparent;
+    }
+  }
+}
+
+.w-color-editable-input-rgba {
+  @apply text-sm justify-between;
+
+  .w-color-editable-input:nth-child(1) {
+    span {
+      @apply !text-[#ff0000] m-0 font-medium;
+    }
+  }
+
+  .w-color-editable-input:nth-child(2) {
+    span {
+      @apply !text-[#00ff00] m-0 font-medium;
+    }
+  }
+
+  .w-color-editable-input:nth-child(3) {
+    span {
+      @apply !text-[#0000ff] m-0 font-medium;
+    }
+  }
+}
+
+/* 配置文件列表容器 */
+.profile-list {
+  width: 200px;
+  position: relative;
+  margin-right: 14px;
+}
+
+/* 配置文件标题 - "配置" */
+.profile-list .profile-title {
+  width: 200px;
+  height: 25px;
+  color: var(--text-color) !important;
+  font-size: 14px;
+  font-family: "Rajdhani", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  position: relative;
+  margin-bottom: 16px;
+  text-align: center;
+  border: 0.3px solid var(--primary);
+  line-height: 25px;
+}
+
+/* 配置文件列表内容区 */
+.profile-list .profile-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* 配置文件列表项 */
+.profile-list .profile-content li {
+  font-size: 17px;
+  font-family: "Rajdhani", sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  color: var(--primary);
+  padding: 8px 40px 8px 11px;
+  margin: 0;
+  position: relative;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  background-color: transparent;
+  border-left: 3px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+}
+
+/* 列表项悬停效果 */
+.profile-list .profile-content li:hover {
+  color: var(--text-color);
+}
+
+/* 激活状态的列表项 */
+.profile-list .profile-content li[data-active="true"] {
+  font-weight: 600;
+  color: var(--primary-light);
+}
+
+/* 激活状态左侧竖条 */
+.profile-list .profile-content li[data-active="true"]::before {
+  content: "";
+  width: 3px;
+  height: 23px;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 100px;
+  background-color: var(--primary-light);
+}
+
+/* 右侧灯效指示点 */
+.profile-list .profile-content li .dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  flex-shrink: 0;
+}
+
+/* 自定义配置文件区域 */
+.custom-profiles {
+  width: 200px;
+  position: relative;
+  margin-top: 20px;
+  margin-right: 14px;
+}
+
+/* 创建配置文件按钮 - "板载配置文件 +" */
+.create-custom-profile {
+  width: 200px;
+  height: 25px;
+  color: var(--text-color) !important;
+  font-size: 13px;
+  font-family: "Rajdhani", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
+  position: relative;
+  margin-bottom: 16px;
+  padding: 0 8px;
+  border: 0.3px solid var(--bored-color);
+  cursor: pointer;
+  transition: color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 21px;
+}
+
+/* 创建按钮悬停效果 */
+.create-custom-profile:hover {
+  color: var(--primary-light) !important;
+}
+
+/* 创建按钮文字 */
+.create-custom-profile .profile-text {
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+}
+
+/* 创建按钮中的加号图标 - 使用 SVG 图片 */
+.create-custom-profile .add-icon {
+  width: 11px;
+  height: 11px;
+  background-image: url('/assets/add_profile.svg');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  flex-shrink: 0;
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+/* 悬停时加号图标效果 */
+.create-custom-profile:hover .add-icon {
+  filter: brightness(1.3);
+}
+
+/* 自定义配置文件列表容器 */
+.custom-profiles ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* 自定义配置文件列表项 */
+.custom-profiles li {
+  font-size: 17px;
+  font-family: "Rajdhani", sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  color: var(--primary);
+  padding: 8px 11px;
+  margin: 0;
+  position: relative;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  background-color: transparent;
+  border-left: 3px solid transparent;
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+}
+
+/* 自定义列表项悬停效果 */
+.custom-profiles li:hover {
+  color: var(--text-color);
+}
+
+/* 自定义列表项激活状态 */
+.custom-profiles li[data-active="true"] {
+  font-weight: 600;
+  color: var(--primary-light);
+}
+
+/* 自定义列表项激活状态左侧竖条 */
+.custom-profiles li[data-active="true"]::before {
+  content: "";
+  width: 3px;
+  height: 17px;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 100px;
+  background-color: var(--primary-light);
+}
+
+/* 自定义配置文件右侧灯效指示点 */
+.custom-profiles li .dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  flex-shrink: 0;
+}
+
+.keycode-tabs {
+  @apply flex;
+
+  .chakra-tabs__tablist {
+    @apply py-4 flex-col space-y-4 items-start;
+  }
+
+  .chakra-tabs__tab {
+    @apply py-0.5 font-medium text-sm;
+
+    &[aria-selected="true"] {
+      @apply text-[var(--text-color)];
+    }
+  }
+}
+
+.simple-key {
+  color: var(--primary-light) !important;
+  text-decoration: underline;
+  font-size: 20px !important;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  margin-left: 1.5rem;
+}
+
+.advanced-key-blue {
+  background-color: var(--primary) !important;
+  color: #000 !important;
+  font-weight: 600 !important;
+  border-radius: 9999px;
+  height: 1.5rem;
+  width: 3.5rem;
+  text-align: center;
+  line-height: 1.5rem;
+  font-size: 12px;
+}
+
+.advanced-key-white {
+  background-color: transparent !important;
+  border: 1px solid var(--bored-color) !important;
+  color: var(--primary) !important;
+  font-weight: 600 !important;
+  border-radius: 9999px;
+  height: 1.5rem;
+  width: 3.5rem;
+  text-align: center;
+  line-height: 1.5rem;
+  font-size: 12px;
+  position: absolute;
+  right: 4px;
+  top: 4px;
+}
+
+.advanced-key-white:hover {
+  background-color: transparent !important;
+  border-color: var(--primary-light) !important;
+  color: var(--primary-light) !important;
+}
+
+.advanced-key-icon {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 1.5rem;
+  height: auto;
+  opacity: 0.9;
+}
+
+.left-ruler {
+  background: none;
+  overflow: visible;
+  background-image: repeating-linear-gradient(0deg,
+      #ccc 0,
+      #ccc 1px,
+      transparent 0,
+      transparent 21px) !important;
+  background-position: 0 0;
+  background-repeat: no-repeat;
+  background-size: 10px 100%;
+}
+
+.right-ruler {
+  background: none;
+  overflow: visible;
+  background-image: repeating-linear-gradient(0deg,
+      #ccc 0,
+      #ccc 1px,
+      transparent 0,
+      transparent 21px) !important;
+  background-position: 0 0;
+  background-repeat: no-repeat;
+  background-size: 10px 100%;
+}
+
+.key-wrapper[aria-disabled="true"] {
+  @apply opacity-50;
+}
+
+.dks-blue-ruler,
+.dks-red-ruler {
+  .chakra-slider__track {
+    background: none;
+    overflow: visible;
+    width: 1rem;
+    height: 62px !important;
+    background-image: repeating-linear-gradient(0deg,
+        rgb(150, 150, 150) 0,
+        rgb(150, 150, 150) 2px,
+        transparent 0,
+        transparent 5px) !important;
+    background-position: 0 0;
+    background-repeat: no-repeat;
+    background-size: 7px 100%;
+    border-left: 1px rgb(150, 150, 150) solid;
+  }
+}
+
+.dks-blue-ruler {
+  .chakra-slider__filled-track {
+    @apply !bg-[#00b6ff];
+  }
+
+  .chakra-slider__thumb {
+    @apply !text-[#00b6ff];
+  }
+
+  svg {
+    @apply !fill-[#00b6ff];
+  }
+}
+
+.dks-red-ruler {
+  .chakra-slider__filled-track {
+    @apply !bg-[#ff0024];
+  }
+
+  .chakra-slider__thumb {
+    @apply !text-[#ff0024];
+  }
+
+  svg {
+    @apply fill-[#ff0024];
+  }
+}
+
+.dks-down-start,
+.dks-up-start,
+.dks-down-end,
+.dks-up-end {
+  @apply bg-gray-200 rounded-full ps-0 pe-0 min-w-[22px] w-[22px] h-[22px] border-gray-200 border;
+}
+
+.dks-border-circle {
+  @apply w-[16px] absolute top-[2px] right-0;
+}
+
+.dks-border-dragbox {
+  @apply absolute top-0 right-[12px] w-3 h-[28px] hover:cursor-ew-resize z-20;
+}
+
+.drag-bar {
+  @apply absolute top-[1px] shadow-sm left-[18px] z-10 border border-white rounded-full ps-0 pe-0 min-w-[22px] w-[22px] h-[22px] hover:cursor-pointer text-right;
+}
+
+.small-btn {
+  /* box-shadow: inset 0 0.01em 0.4em rgba(195, 195, 195, 0.2),
+    inset 0 0.04em 0.18em rgba(136, 136, 136, 0.3),
+    inset 0 0.98em 1em rgba(87, 87, 87, 0.3),
+    inset 0 -0.82em 0.68em -0.64em rgba(105, 105, 105, 0.3),
+    inset 0 0.07em 0.11em -0.04em rgba(255, 255, 255, 1),
+    inset 0 0.39em 0.56em -0.36em rgba(255, 255, 255, 0.5),
+    3px 3px 6px 1px #525252;
+  @apply !bg-gray-400/50 !rounded-full !py-0.5 !h-6 !text-xs !text-gray-200; */
+}
+
+.normal-btn {
+  box-shadow: inset 0 0.01em 0.4em rgba(195, 195, 195, 0.2),
+    inset 0 0.04em 0.18em rgba(136, 136, 136, 0.3),
+    inset 0 0.98em 1em rgba(87, 87, 87, 0.3),
+    inset 0 -0.82em 0.68em -0.64em rgba(105, 105, 105, 0.3),
+    inset 0 0.07em 0.11em -0.04em rgba(255, 255, 255, 1),
+    inset 0 0.39em 0.56em -0.36em rgba(255, 255, 255, 0.5), 3px 3px 6px 1px #222;
+  @apply bg-gray-400/50 !rounded-full !px-4 !py-0.5 !h-8 !text-sm text-gray-200;
+}
+
+.medium-btn {
+  box-shadow: inset 0 0.01em 0.4em rgba(195, 195, 195, 0.2),
+    inset 0 0.04em 0.18em rgba(136, 136, 136, 0.3),
+    inset 0 0.98em 1em rgba(87, 87, 87, 0.3),
+    inset 0 -0.82em 0.68em -0.64em rgba(105, 105, 105, 0.3),
+    inset 0 0.07em 0.11em -0.04em rgba(255, 255, 255, 1),
+    inset 0 0.39em 0.56em -0.36em rgba(255, 255, 255, 0.5), 3px 3px 6px 1px #222;
+  @apply bg-gray-400/50 !rounded-full !px-4 !h-6 leading-6 text-gray-200;
+}
+
+.glass-shadow {
+  box-shadow: inset 0 0.01em 0.4em rgba(195, 195, 195, 0.2),
+    inset 0 0.04em 0.18em rgba(136, 136, 136, 0.3),
+    inset 0 0.98em 1em rgba(87, 87, 87, 0.3),
+    inset 0 -0.82em 0.68em -0.64em rgba(105, 105, 105, 0.3),
+    inset 0 0.07em 0.11em -0.04em rgba(255, 255, 255, 1),
+    inset 0 0.39em 0.56em -0.36em rgba(255, 255, 255, 0.5);
+}
+
+.setting-btn:hover {
+  svg {
+    @apply fill-[#00b6ff];
+  }
+}
+
+.main-radio-group {
+  @apply relative flex justify-between w-full px-5 mt-5;
+
+  &::before {
+    content: "";
+    @apply absolute !h-[3px] bg-[#C0C0C0] w-full z-10 top-[6px] left-0;
+  }
+
+  .chakra-radio {
+    @apply relative;
+  }
+
+  .chakra-radio__control {
+    @apply z-20 rounded-full bg-[#C0C0C0] !border-none;
+  }
+
+  .chakra-radio[data-checked] .chakra-radio__control {
+    @apply bg-[var(--text-color)] text-[var(--text-color)];
+
+    &::before {
+      width: 100% !important;
+      height: 100% !important;
+    }
+  }
+
+  .chakra-radio__label {
+    @apply absolute -top-5 -left-8 w-16 px-1 text-xs text-center text-[#C0C0C0];
+  }
+
+  .chakra-radio[data-checked] .chakra-radio__label {
+    @apply !border-[var(--text-color)] !text-[var(--text-color)];
+  }
+}
+
+.main-shadow {
+  box-shadow: inset 0 0.01em 0.4em rgba(195, 195, 195, 0.2),
+    inset 0 0.04em 0.18em rgba(136, 136, 136, 0.3),
+    inset 0 0.98em 1em rgba(144, 144, 144, 0.3),
+    inset 0 -0.82em 0.68em -0.64em rgba(105, 105, 105, 0.3),
+    inset 0 0.07em 0.11em -0.04em rgba(255, 255, 255, 1),
+    inset 0 0.39em 0.56em -0.36em rgba(255, 255, 255, 0.5),
+    3px 3px 6px 1px #414141;
+}
+
+.main-select-btn {
+  @apply bg-sky-400;
+}
+
+.menu {
+  margin: 35px 20px 35px 20px;
+
+  .chakra-tabs__tab {
+    width: 100px;
+    justify-content: flex-start;
+    color: rgba(189, 189, 189, 1);
+    padding: 5px 10px;
+    margin-bottom: 5px;
+    border-left: 0px solid var(--background);
+    text-align: left;
+    font-weight: 700;
+    position: relative;
+
+  }
+
+  .chakra-tabs__tab[aria-selected="true"] {
+    border-left: 0px solid var(--text-color);
+    background-color: var(--text-color);
+    color: rgba(69, 69, 69, 1);
+  }
+}
+
+.customcode-menu {
+  .chakra-tabs__tab {
+    @apply main-shadow bg-gray-400/50 rounded-full !py-1 !px-3 !h-7 !text-sm text-gray-200 font-medium;
+  }
+
+  .chakra-tabs__tab[aria-selected="true"] {
+    @apply bg-sky-400;
+  }
+}
+
+.encoder-key {
+  left: calc(var(--var-kb-scale) * var(--var-key-left));
+  top: calc(var(--var-kb-scale) * var(--var-key-top));
+  width: calc(var(--var-kb-scale) * var(--var-key-width));
+  height: calc(var(--var-kb-scale) * var(--var-key-height));
+  box-shadow: inset 1px 1px 3px #cfcccc, 1px 1px 3px #424445;
+  @apply rounded-full absolute bg-[#7E7B7A]/70 hover:bg-[#7E7B7A]/90 hover:cursor-pointer;
+}
+
+.key-wrapper {
+  width: calc(var(--var-kb-scale) * var(--var-key-width));
+  height: calc(var(--var-kb-scale) * var(--var-key-height));
+  left: calc(var(--var-kb-scale) * var(--var-key-left));
+  top: calc(var(--var-kb-scale) * var(--var-key-top));
+  transform: perspective(100px) translateZ(var(--var-key-translateZ));
+  @apply absolute p-0.5 hover:cursor-pointer;
+
+  .keycap {
+    @apply w-full h-full rounded-md;
+    background-color: transparent;
+    border: 0.71px solid var(--primary);
+    color: var(--text-color);
+    font-family: "Rajdhani", sans-serif;
+    font-size: 22px !important;
+    font-weight: 600;
+    line-height: 26px !important;
+    letter-spacing: 0%;
+    text-align: center;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .keycap:hover {
+    background-color: transparent;
+    border: 0.71px solid var(--primary-light);
+    color: var(--text-color);
+  }
+
+  .keycap:active {
+    border: 0.71px solid var(--primary-light);
+  }
+
+  .keycap[aria-selected="true"] {
+    background-color: transparent;
+    border: 0.71px solid var(--primary-light);
+    color: var(--text-color);
+    box-shadow: none;
+  }
+
+  .key-content {
+    color: var(--text-color) !important;
+    font-family: "Rajdhani", sans-serif !important;
+    font-size: 22px !important;
+    font-weight: 600 !important;
+    line-height: 26px !important;
+    letter-spacing: 0% !important;
+    text-align: center !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3px;
+  }
+
+  .keycolor {
+    @apply absolute;
+  }
+
+  .keyselect {
+    @apply absolute;
+  }
+
+  .keycontent {
+    @apply px-2;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+}
+
+/* 按键内的小数字/副文本样式 */
+.key-wrapper .keycap .keytravel-container > div {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 12px;
+  opacity: 0.8;
+  color: rgba(var(--text-color-rgb, 95, 246, 255), 0.85);
+}
+
+.key-wrapper .keycap .keytravel-container > .text3 {
+  transform: translateY(-2px);
+}
+
+/* 按键内多行文本布局 */
+.key-wrapper .keycap > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0px;
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+}
+
+/* 配置文件提示文字样式 */
+.profile-hint {
+  font-size: 12px;
+  font-family: "Rajdhani", sans-serif;
+  font-weight: 400;
+  color: var(--primary);
+  opacity: 0.7;
+  line-height: 1.6;
+  margin-top: 12px;
+  padding-left: 6px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* 提示文字前的箭头图标 */
+.profile-hint::before {
+  content: ">";
+  color: var(--text-color);
+  opacity: 0.8;
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-top: -2px;
+}
+
+/* 提示文字悬停效果 */
+.profile-hint:hover {
+  opacity: 0.9;
+}
+
+/* 配置文件提示图标颜色 */
+.profile-hint-icon {
+  filter: brightness(0) saturate(100%) invert(78%) sepia(65%) saturate(3551%) hue-rotate(153deg) brightness(101%) contrast(101%);
+}
+
+/* 配置文件操作按钮颜色样式 */
+.profile-edit-btn svg {
+  color: var(--primary) !important;
+  transition: color 0.2s ease;
+}
+
+.profile-edit-btn:hover svg {
+  color: var(--text-color) !important;
+}
+
+.profile-download-btn svg {
+  color: var(--primary) !important;
+  transition: color 0.2s ease;
+}
+
+.profile-download-btn:hover svg {
+  color: var(--text-color) !important;
+}
+
+.switch-border {
+  @apply relative h-20 w-20 border border-gray-200 rounded hover:cursor-pointer hover:bg-gray-400;
+}
+
+.switch-badge-jade,
+.switch-badge-pro,
+.switch-badge-white {
+  clip-path: polygon(0 0, 8px 100%, calc(100% - 8px) 100%, 100% 0);
+  @apply absolute top-0 text-center w-16 mx-auto text-xs;
+}
+
+.switch-badge-white {
+  @apply bg-white text-[var(--text-color)];
+}
+
+.switch-badge-jade {
+  @apply text-white;
+  background-color: var(--primary);
+  max-width: 90%;
+}
+
+.switch-badge-pro {
+  @apply text-white;
+  background-color: var(--primary);
+  max-width: 90%;
+}
+
+.select-lang {
+  >div {
+    @apply text-gray-400 aria-selected:text-gray-50;
+  }
+
+  img {
+    @apply opacity-70;
+  }
+
+  >div[aria-selected="true"] {
+    img {
+      @apply opacity-100;
+    }
+  }
+}
+
+.default-slider {
+  box-shadow: 1px 1px 2px #414242, inset 1px 1px 2px #c2c4c6;
+  @apply border border-gray-400 bg-[#8E8E8C] rounded-md px-0.5 pt-2 pb-0.5;
+}
+
+.white-slider {
+  .chakra-slider__filled-track {
+    @apply bg-[#D1CDCE];
+  }
+
+  .chakra-slider__thumb {
+    @apply bg-[#D1CDCE];
+  }
+}
+
+.blue-slider {
+  .chakra-slider__filled-track {
+    @apply bg-[var(--text-color)];
+  }
+
+  .chakra-slider__thumb {
+    @apply bg-[var(--text-color)];
+  }
+}
+
+.red-slider {
+  .chakra-slider__filled-track {
+    @apply bg-[#FF1960];
+  }
+
+  .chakra-slider__thumb {
+    @apply bg-[#FF1960];
+  }
+}
+
+.custom-profiles {
+  color: #ffffff;
+
+  .create-custom-profile {
+    /* width: 160px; */
+    height: 25px;
+    line-height: 24px;
+    color: var(--primary);
+    border: var(--border-primary);
+    font-size: 14px;
+    margin-bottom: 5px;
+    text-align: center;
+    position: relative;
+
+    &::after {
+      content: "";
+      width: 12px;
+      height: 8px;
+      background-color: var(--background);
+      border-bottom: var(--border-primary);
+      transform: rotate(135deg);
+      position: absolute;
+      right: -5px;
+      bottom: -3px;
+    }
+  }
+
+  .custom-profiles[aria-disabled="true"] {
+    .overlayer {
+      @apply block absolute top-0 left-0 w-full h-full z-10 opacity-0;
+    }
+  }
+
+  ul {
+    max-height: 80px;
+    overflow-y: auto;
+
+    /* li[aria-selected="true"] {
+      background-color: var(--primary);
+    } */
+  }
+}
+
+.select-switch {
+  @apply relative;
+
+  .overlayer {
+    @apply hidden;
+  }
+}
+
+.select-switch[aria-disabled="true"] {
+  .overlayer {
+    @apply block absolute top-0 left-0 w-full h-full z-10 opacity-0;
+  }
+}
+
+.profile-name {
+  @apply relative;
+
+  .edit-btn {
+    @apply hidden absolute left-4 top-[4px] z-10;
+    margin-left: 8px;
+  }
+
+  &:hover {
+    .edit-btn {
+      @apply flex;
+
+      svg {
+        @apply fill-[var(--text-color)];
+      }
+    }
+  }
+
+  .download-btn {
+    @apply hidden absolute left-[-10px] top-[4px] z-10;
+    margin-left: 8px;
+  }
+
+  &:hover {
+    .download-btn {
+      @apply flex;
+
+      svg {
+        @apply fill-[var(--text-color)];
+      }
+    }
+  }
+}
+
+.chat {
+  .cs-message--incoming .cs-message__content {
+    color: #ffffff;
+    background-color: var(--background);
+  }
+
+  .cs-message--outgoing .cs-message__content {
+    color: #ffffff;
+    background-color: var(--primary);
+  }
+
+  .cs-button--attachment,
+  .cs-button--send {
+    color: var(--primary);
+  }
+
+  .cs-message-list .cs-typing-indicator {
+    width: 100%;
+    padding: 0.8em 3.5em;
+    background-color: var(--background-settings);
+
+    .cs-typing-indicator__dot {
+      background-color: #ffffff;
+    }
+
+    .cs-typing-indicator__text {
+      color: #ffffff;
+    }
+  }
+
+  .cs-message-input--disabled .cs-message-input__content-editor-wrapper,
+  .cs-message-input--disabled .cs-message-input__content-editor,
+  .cs-message-input__content-editor-wrapper,
+  .cs-message-input__content-editor {
+    color: #ffffff;
+    background-color: #47317b;
+  }
+
+  .cs-main-container {
+    border-color: var(--primary);
+  }
+
+  .cs-message-list {
+    color: #ffffff;
+    background-color: var(--background-settings);
+  }
+
+  .cs-chat-container .cs-message-input {
+    background-color: var(--background-settings);
+    border-color: var(--primary);
+    padding: 0.5em 0;
+  }
+
+  .cs-message-list__scroll-wrapper {
+    padding: 1.2em 0.8em;
+  }
+
+  .ps .ps__rail-x:hover,
+  .ps .ps__rail-y:hover,
+  .ps .ps__rail-x:focus,
+  .ps .ps__rail-y:focus,
+  .ps .ps__rail-x.ps--clicking,
+  .ps .ps__rail-y.ps--clicking {
+    background-color: var(--background);
+  }
+
+  .ps__rail-y:hover>.ps__thumb-y,
+  .ps__rail-y:focus>.ps__thumb-y,
+  .ps__rail-y.ps--clicking .ps__thumb-y {
+    background-color: var(--primary-light);
+  }
+
+  .ps__thumb-y {
+    background-color: var(--primary);
+  }
+
+  .chat-box {
+    position: fixed;
+    height: 700px;
+    width: 400px;
+    z-index: 99999;
+    right: 50px;
+    bottom: 120px;
+  }
+
+  .file-download {
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  .chat-icon {
+    position: fixed;
+    height: 50px;
+    width: 50px;
+    z-index: 99999;
+    background: var(--primary) url("/images/robot.svg") center / 25px 25px no-repeat;
+    border-radius: 4px;
+    border: 1px solid #ffffff;
+    right: 50px;
+    bottom: 50px;
+    cursor: pointer;
+
+    &:hover {
+      background-color: var(--primary-light);
+    }
+  }
+
+  &.open .chat-icon {
+    background-image: url("/images/close.svg");
+  }
+}
+
+/* Pro
+file List Layout - Shared across all themes */
+.profile-name {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding-right: 70px;
+}
+
+.profile-name .edit-btn,
+.profile-name .download-btn {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.profile-name .edit-btn {
+  right: 30px;
+}
+
+.profile-name .download-btn {
+  right: 52px;
+}
+
+.custom-profiles li:hover .profile-name .edit-btn,
+.custom-profiles li:hover .profile-name .download-btn {
+  opacity: 1;
+}
+
+.profile-delete-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-left: 8px;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.profile-editable-input {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  position: relative;
+  min-width: 0;
+}
+
+
+/* 配置文件操作按钮容器 */
+.profile-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* 编辑和下载按钮默认隐藏 */
+.profile-edit-btn,
+.profile-download-btn {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+/* 悬浮时显示编辑和下载按钮 */
+.custom-profiles li:hover .profile-edit-btn,
+.custom-profiles li:hover .profile-download-btn {
+  opacity: 1;
+}
+
+/* 删除按钮始终显示 */
+.profile-delete-btn {
+  opacity: 1;
+}

@@ -1,0 +1,31 @@
+.key-border:hover {
+    border-color: #ff0000 !important;
+}
+
+.custom-tabs .ant-tabs-tab {
+    color: #fff !important;
+}
+
+.custom-tabs .ant-tabs-tab:hover {
+    color: rgb(255, 80, 30) !important;
+}
+
+.custom-tabs .ant-tabs-tab-active {
+    color: rgb(255, 80, 30) !important;
+}
+
+.custom-tabs .ant-tabs-tab-active .ant-tabs-tab-btn {
+    color: rgb(255, 80, 30) !important;
+}
+
+.custom-tabs .ant-tabs-tab:hover .ant-tabs-tab-btn {
+    color: rgb(255, 80, 30) !important;
+}
+
+.custom-tabs .ant-tabs-ink-bar {
+    background: rgb(255, 80, 30) !important;
+}
+
+.ant-tabs-top > .ant-tabs-nav::before {
+    border-bottom: 1px solid rgba(255, 255, 255, 0) !important;
+}

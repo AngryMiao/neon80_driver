@@ -1,0 +1,95 @@
+#root {
+  height: 100%;
+  width: 100%;
+  /*margin: 0 auto;*/
+  /*padding: 0rem;*/
+  /*text-align: center;*/
+  /*font-size:16px;*/
+  background: silver;
+  display: flex;
+  flex-direction: row;
+}
+
+.logo-box {
+  position: relative;
+  height: 9em;
+}
+
+.logo {
+  position: absolute;
+  left: calc(50% - 4.5em);
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo.electron {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.custom-border {
+  width: 220px;
+  height: 385px;
+  border-radius: 25px; /* 设置圆角半径 */
+  background-image: conic-gradient(#F804EE, #61268F, #BC4FE2, #580A94, #953ADC,#F804EE); /* 设置绕一圈的四色渐变背景 */
+  /*background-image: linear-gradient(to bottom right, #b62cf5, #9345d9); !* 设置渐变色边框 *!*/
+  color: #ffffff; /* 设置文字颜色为白色，以确保可见性 */
+  box-shadow: 0 0 44px rgba(145, 77, 214, 0.5); /* 添加阴影效果 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 40px;
+}
+
+.custom-border2 {
+  width: 210px;
+  height: 375px;
+  background-color: var(--primary-color);
+  border-radius: 25px; /* 设置圆角半径 */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.custom-border3 {
+  width: 180px;
+  height: 335px;
+  background-color: var(--primary-color);
+  border-radius: 25px; /* 设置圆角半径 */
+  border: 1px solid #3c3c3c;;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 30px;
+}

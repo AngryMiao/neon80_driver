@@ -1,0 +1,178 @@
+.c-macro {
+  width: 1200px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  flex-direction: column;
+}
+.c-macro .title {
+  font-size: 18px;
+  color: #ffffff;
+  margin-bottom: 30px;
+}
+.c-macro .list {
+  width: 1200px;
+  min-height: 235px;
+  max-height: 320px;
+  overflow: auto;
+  border: 1px solid rgb(255, 80, 30);
+  display: flex;
+  align-items: flex-start;
+  align-content: flex-start;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+  padding: 10px;
+}
+.c-macro .list .fields {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0;
+  color: rgb(255, 80, 30);
+  font-weight: bold;
+}
+.c-macro .list .fields .field {
+  width: 120px;
+  margin: 5px 0;
+  font-size: 14px;
+  position: relative;
+  font-weight: normal;
+}
+.c-macro .list .fields .field .key-remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  display: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 25px;
+  background: rgb(255, 80, 30);
+  color: #ffffff;
+  position: absolute;
+  right: -6px;
+  top: -6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.c-macro .list .fields .field:hover .key-remove {
+  display: flex;
+}
+.c-macro .list .fields .key-add {
+  font-size: 30px;
+  margin-left: 10px;
+  margin-top: 5px;
+  cursor: pointer;
+}
+.c-macro .list .fields .time {
+  width: 75px;
+  font-size: 14px;
+}
+.c-macro .list .fields .time .md-input {
+  width: 45px;
+}
+.c-macro .buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1200px;
+}
+.c-macro .buttons .macro-select {
+  width: 100px;
+  height: 42px;
+  margin-left: 60px;
+  overflow: hidden;
+  flex: none;
+}
+.c-macro .buttons .macro-select .ant-select-selector {
+  border-color: rgb(255, 80, 30) !important;
+  background: transparent;
+  color: #ffffff !important;
+}
+.c-macro .buttons .macro-select .ant-select-selection-placeholder {
+  color: #ffffff !important;
+}
+.c-macro .buttons .macro-select .ant-select-arrow {
+  color: rgb(255, 80, 30);
+}
+.c-macro .buttons .radio-group {
+  flex: none;
+  margin: 0 40px;
+}
+.c-macro .buttons .radio-group .ant-radio-button-wrapper {
+  border-color: rgb(255, 80, 30);
+  background: transparent;
+  color: #ffffff;
+}
+.c-macro .buttons .radio-group .ant-radio-button-wrapper::before {
+  display: none;
+}
+.c-macro .buttons .radio-group .active {
+  background: rgb(255, 80, 30);
+  color: #ffffff;
+}
+.c-macro .buttons .progress {
+  width: 200px;
+  flex: none;
+}
+
+/* Second style block */
+.c-macro .list .fields .field .key-input .ant-input-wrapper {
+  height: 32px;
+  max-width: 100%;
+  font-size: 1em;
+}
+.c-macro .list .fields .field .key-input .ant-input {
+  display: none;
+}
+.c-macro .list .fields .field .key-input .ant-input-group-addon {
+  cursor: pointer;
+  background-color: #ffffff;
+  padding: 0;
+}
+.c-macro .list .fields .field .key-input .ant-input-group-addon:hover {
+  color: rgb(255, 80, 30);
+}
+.c-macro .list .fields .field .key-input .ant-input-group-addon .anticon {
+  height: 100%;
+  width: 100%;
+  padding-left: 5px;
+}
+.c-macro .list .fields .field .key-select {
+  width: 94px;
+}
+.c-macro .list .fields .field .key-select .ant-select-selector {
+  padding: 0 5px 0 0px;
+}
+.c-macro .list .fields .field .time-input {
+  font-size: 1em;
+  padding: 4px 6px;
+}
+.c-macro .macro-field {
+  width: auto;
+  height: auto;
+  min-height: auto;
+  margin: 0;
+  padding: 0;
+}
+.c-macro .macro-field::before,
+.c-macro .macro-field::after {
+  display: none;
+}
+.c-macro .progress .ant-progress-inner {
+  background-color: #333333 !important;
+}
+.c-macro .progress .ant-progress-text {
+  color: rgb(255, 80, 30);
+}
+
+/* 加载遮罩层动画 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

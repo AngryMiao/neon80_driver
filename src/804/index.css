@@ -1,0 +1,153 @@
+.neon80:root {
+  --primary-color: #101010;
+  --secondary-color: #161616;
+  --thirdly-color: #985DFF;
+
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+.neon80 a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+.neon80 a:hover {
+  color: #535bf2;
+}
+
+.neon80 body {
+  margin: 0;
+  display: flex;
+  /*flex-direction: row;*/
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  user-select: none;
+  /*background-color: #0a3069;*/
+}
+
+.neon80 h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+.neon80 button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+.neon80 button:hover {
+  border-color: #646cff;
+}
+.neon80 button:focus,
+.neon80 button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+.neon80 code {
+  background-color: #1a1a1a;
+  padding: 2px 4px;
+  margin: 0 4px;
+  border-radius: 4px;
+}
+
+.card {
+  padding: 2em;
+}
+
+.neon80 #app {
+  max-width: 280px;
+  margin: 2222px auto;
+  padding: 222rem;
+  text-align: start;
+}
+
+@media (prefers-color-scheme: light) {
+  .neon80 :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  .neon80 a:hover {
+    color: #747bff;
+  }
+  .neon80 button {
+    background-color: #f9f9f9;
+  }
+  .neon80 code {
+    background-color: #f9f9f9;
+  }
+}
+
+.w-color-sketch {
+  --sketch-background: #2a2a2a !important;
+}
+
+.w-color-swatch {
+  --sketch-swatch-border-top: 1px solid #525252 !important;
+}
+
+.w-color-block {
+  --block-background-color: #323232 !important;
+  --block-box-shadow: rgb(0 0 0 / 10%) 0 1px !important;
+}
+
+.w-color-editable-input {
+  --editable-input-label-color: #757575 !important;
+  --editable-input-box-shadow: #616161 0px 0px 0px 1px inset !important;
+  --editable-input-color: #bbb !important;
+}
+
+.w-color-github {
+  --github-border: 1px solid rgba(0, 0, 0, 0.2) !important;
+  --github-background-color: #323232 !important;
+  --github-box-shadow: rgb(0 0 0 / 15%) 0px 3px 12px !important;
+  --github-arrow-border-color: rgba(0, 0, 0, 0.15) !important;
+}
+
+.w-color-compact {
+  --compact-background-color: #323232 !important;
+}
+
+.w-color-material {
+  --material-background-color: #323232 !important;
+  --material-border-bottom-color: #707070 !important;
+}
+
+.w-color-alpha {
+  --alpha-pointer-background-color: #6a6a6a !important;
+  --alpha-pointer-box-shadow: rgb(0 0 0 / 37%) 0px 1px 4px 0px !important;
+}
+
+.drag-region {
+  /* 设置该属性表明这是可拖拽区域，用来移动窗口 */
+  -webkit-app-region: drag;
+}
+
+.warning {
+  background-color: #222;
+  color: #bbb;
+  padding: 5px;
+  border: 1px solid #444;
+  border-radius: 5px;
+  margin: 10px 0;
+  font-size: 13px;
+  text-align: center;
+}

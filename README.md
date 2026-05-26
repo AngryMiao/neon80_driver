@@ -1,6 +1,6 @@
 # neon80_driver
 
-`neon80_driver` 是一个面向 AM Neon 80 键盘的配置工具前端项目，基于 `Next.js 14`、`React 18`、`TypeScript` 构建。当前仓库采用 `App Router` 作为最外层承载，真正的业务逻辑基本集中在 `src/804` 目录中。
+`neon80_driver` 是一个面向 AM Neon 80 键盘的配置工具前端项目，基于 `Next.js 14`、`React 18`、`TypeScript` 构建。当前仓库采用 `App Router` 作为页面入口，neon80 应用代码集中在 `src/804` 目录中。
 
 从代码结构来看，这个项目的核心能力主要包括：
 
@@ -93,13 +93,13 @@ npm run lint
 
 ### 根目录
 
-- [`app/`](app): Next.js App Router 入口层。这里本身很薄，主要作用是把页面挂接到 `src/804` 业务应用。
+- [`app/`](app): Next.js App Router 页面入口目录，负责把页面挂接到 `src/804` 中的 neon80 应用。
 - [`public/`](public): 公共静态资源目录，包含全局样式、字体、键盘相关图片等。
-- [`src/`](src): 主源码目录，目前核心业务集中在 `src/804`。
+- [`src/`](src): 主源码目录，neon80 应用代码集中在 `src/804`。
 - [`package.json`](package.json): 项目依赖与脚本入口。
 - [`next.config.js`](next.config.js): Next.js 构建配置。`npm run build` 会打开 `NEXT_EXPORT=true`，将产物导出到 `dist/`。
 - [`tsconfig.json`](tsconfig.json): TypeScript 配置。
-- [`tailwind.config.ts`](tailwind.config.ts): Tailwind 配置，目前项目虽然保留该配置，但 UI 并不完全依赖 Tailwind。
+- [`tailwind.config.ts`](tailwind.config.ts): Tailwind 配置文件，供样式体系扩展时使用。
 
 ### app/
 
@@ -124,9 +124,9 @@ app/page.tsx
 
 ### src/804/
 
-这是整个项目最重要的业务目录。
+这是 neon80 应用的主目录。
 
-- [`src/804/Root.tsx`](src/804/Root.tsx): 组装 Redux 和 i18n Provider，是 804 应用真正的顶层入口。
+- [`src/804/Root.tsx`](src/804/Root.tsx): 组装 Redux 和 i18n Provider，是 neon80 应用的顶层入口。
 - [`src/804/Routes.tsx`](src/804/Routes.tsx): 使用 `wouter` 管理页面切换，当前路由采用 hash 风格。
 - [`src/804/routes-config.ts`](src/804/routes-config.ts): 定义主面板路由表，当前包含 `Key`、`RGB`、`Library`、`Firmware`。
 - [`src/804/Home.tsx`](src/804/Home.tsx): 根据设备是否连接，决定展示业务面板还是连接引导面板。
@@ -134,18 +134,18 @@ app/page.tsx
 
 ### src/804/components/
 
-通用和页面级组件目录。
+neon80 应用的组件目录。
 
 - [`src/804/components/menus/`](src/804/components/menus): 左侧或主导航菜单相关实现。
-- [`src/804/components/panes/`](src/804/components/panes): 业务主面板目录，项目最核心的页面逻辑基本都在这里。
+- [`src/804/components/panes/`](src/804/components/panes): 主功能面板目录，键位、RGB、灯效库、固件等页面逻辑都在这里。
 - [`src/804/components/panes/light-library/`](src/804/components/panes/light-library): 在线灯效库 UI 组件，包括列表、详情、预览、上传按钮等。
 - [`src/804/components/update/`](src/804/components/update): 更新相关 UI 组件。
-- [`src/804/components/widget/`](src/804/components/widget): 比较基础的布局和控件封装。
+- [`src/804/components/widget/`](src/804/components/widget): 布局与控件封装目录。
 - [`src/804/components/ConnectDevicePanel.tsx`](src/804/components/ConnectDevicePanel.tsx): 设备未连接时的引导面板。
 
 ### src/804/light-library/
 
-这是灯效库相关的独立逻辑层，和 `components/panes/light-library` 的 UI 层相互配合。
+这是灯效库相关的逻辑层，和 `components/panes/light-library` 的 UI 层配合工作。
 
 - [`src/804/light-library/api-client.ts`](src/804/light-library/api-client.ts): 灯效库接口请求封装。
 - [`src/804/light-library/base-url.ts`](src/804/light-library/base-url.ts): 灯效库后端地址定义。
@@ -160,7 +160,7 @@ app/page.tsx
 - `src/804/components/panes/light-library/`
 - `src/804/light-library/`
 
-前者偏 UI，后者偏接口、协议和应用逻辑。
+前者负责页面与交互，后者负责接口、协议和应用逻辑。
 
 ### src/804/store/
 
@@ -187,7 +187,7 @@ Redux 状态管理目录。
 - [`src/804/shims/node-hid.ts`](src/804/shims/node-hid.ts)
 - [`src/804/shims/usb-detection.ts`](src/804/shims/usb-detection.ts)
 
-这一层通常用于屏蔽运行环境差异，减少业务代码直接依赖底层模块。
+这一层用于适配运行环境差异，避免页面逻辑直接依赖底层模块实现。
 
 ### src/804/types/
 
@@ -203,11 +203,11 @@ Redux 状态管理目录。
 
 ### src/804/graphify-out/
 
-这是分析产物目录，不是核心源码目录。当前 `.gitignore` 已经忽略它，通常不需要手动编辑或纳入版本管理。
+这是分析产物目录，不属于日常开发源码。当前 `.gitignore` 已经忽略它，通常不需要手动编辑或纳入版本管理。
 
 ## 当前功能面板
 
-从 [`src/804/routes-config.ts`](src/804/routes-config.ts) 可以看到，当前项目主功能面板包括：
+从 [`src/804/routes-config.ts`](src/804/routes-config.ts) 可以看到，当前 neon80 应用的主功能面板包括：
 
 - `Key`: 键位配置
 - `RGB`: 灯效与颜色配置
@@ -229,4 +229,4 @@ Redux 状态管理目录。
 
 - 当前仓库已经配置了 `.gitignore`，构建产物如 `.next/`、`dist/`、`tsconfig.tsbuildinfo` 不会被纳入版本管理。
 - `npm run build` 走的是静态导出模式，适合产出 `dist/` 形式的前端发布包。
-- 从当前结构看，项目是一个“Next.js 外壳 + 804 业务应用内核”的组织方式，后续如果要继续扩展多型号键盘，可以参考 `src/804` 这一层的拆分模式继续演进。
+- 从当前结构看，项目采用“Next.js 页面入口 + neon80 应用目录”的组织方式；如果后续要扩展多型号键盘，可以参考 `src/804` 这一层的拆分方式继续演进。
